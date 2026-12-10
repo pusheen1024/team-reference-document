@@ -1,26 +1,9 @@
-int mt[N];
-bool dfs(int v, vector<vector<int>>& g) {
-    if (used[v]) return false;
-    used[v] = true;
-    for (int u : g[v]) {
-        if (mt[u] == -1 || dfs(mt[u], g)) {
-            mt[u] = v;
-            return true;
-        }
-    }
-    return false;
-}
+// Максимальное независимое множество = n - максимальное паросочетание
+// Минимальное вершинное покрытие = максимальное паросочетание
 void path_cover() {
-    for (int i = 0; i < N; i++) mt[i] = -1;
-    for (int i = 0; i < n; i++) {
-        for (int i = 0; i < N; i++) used[i] = false;
-        dfs(i, g);
-    }
     int kl = 0;
     for (int i = 0; i < N; i++) {
-        if (mt[i] != -1) {
-            kl++;
-        }
+        if (mt[i] != -1) kl++;
     }
     cout << n - kl << '\n';
     vector<vector<int>> paths(n, vector<int> (0));
@@ -38,11 +21,6 @@ void path_cover() {
     }
 }
 void edge_cover() {
-    for (int i = 0; i < N; i++) mt[i] = -1;
-    for (int i = 0; i < n; i++) {
-        for (int i = 0; i < N; i++) used[i] = false;
-        dfs(i, g);
-    }
     int kl = 0;
     vector<pair<int, int>> mec;
     vector<bool> cov_l(n, false);
@@ -58,7 +36,7 @@ void edge_cover() {
     for (int i = 0; i < n; i++) {
         if (!cov_l[i]) {
             if (g[i].size() > 0) {
-		mec.push_back({i + 1, g[i].front() + 1});
+		        mec.push_back({i + 1, g[i].front() + 1});
                 kl++;
             }
         }

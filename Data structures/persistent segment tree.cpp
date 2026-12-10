@@ -1,56 +1,46 @@
 struct node {
-    node *l, *r;
-    rect value;
-    node() : l(0), r(0), value() {};
-    node(rect x) : l(0), r(0), value(x) {};
-    node(node *l, node *r);
+	int sm;
+	int l;
+	int r;
 };
-rect get_value(node *t) {
-    if (!t) return rect();
-    else return t->value;
+node buf[N];
+int versions[N];
+int cur = 0;
+int make_leaf(int x) {
+	buf[cur].sm = x;
+	buf[cur].l = -1;
+	buf[cur].r = -1;
+	return cur++;
 }
-node::node(node *l, node *r) {
-    this->l = l;
-    this->r = r;
-    this->value = merge(get_value(l), get_value(r));
+int make_node(int l, int r) {
+	buf[cur].sm = buf[l].sm + buf[r].sm;
+	buf[cur].l = l;
+	buf[cur].r = r;
+	return cur++;
 }
-const int N = 1e5;
-const int M = 1e7;
-node buffer[M];
-int counter = 0;
-
-node* get_node(node x) {
-    buffer[counter] = x;
-    return &buffer[counter++];
+int build(int l, int r) {
+	if (l == r - 1) return make_leaf(a[l]);
+	int m = (l + r) / 2;
+	int left = build(l, m);
+	int right = build(m, r);
+	return make_node(left, right);
 }
-node* build(int tl, int dr) {
-    if (tl == dr)
-        return get_node(node());
-    else {
-        int mid = (tl + dr) / 2;
-        return get_node(node(build(tl, mid), build(mid+1, dr)));
-    }
+int add(int v, int l, int r, int pos, int val) {
+	if (l == r - 1) return make_leaf(val);
+	int m = (l + r) / 2;
+	int left = buf[v].l;
+	int right = buf[v].r;
+	if (pos < m) left = add(left, l, m, pos, val);
+	else right = add(right, m, r, pos, val);
+	return make_node(left, right);
 }
-node* update(int i, rect value, node *t, int tl, int dr) {
-    if (tl == dr)
-        return get_node(node(value));
-    else {
-        int mid = (tl + dr) / 2;
-        if (i <= mid) return get_node(node(update(i, value, t->l, tl, mid), t->r));
-        else return get_node(node(t->l, update(i, value, t->r, mid+1, dr)));
-    }
-}
-rect get(int l, int r, node *t, int tl, int dr) {
-    if (l > r)
-        return rect();
-    if (l == tl && r == dr)
-        return t->value;
-
-    int mid = (tl + dr) / 2;
-    rect value = rect();
-    assert(t->l);
-    assert(t->r);
-    value = merge(value, get(l, min(mid, r), t->l, tl, mid));
-    value = merge(value, get(max(l, mid+1), r, t->r, mid+1, dr));
-    return value;
+int trav(int v, int v1, int l, int r, int L, int R, int k) {
+	if (L >= R) return -1;
+	if (l == L && r == R && buf[v].sm - buf[v1].sm < k) return -1;
+	if (l == r - 1) return l;
+	int m = (l + r) / 2;
+	int ans = trav(buf[v].l, buf[v1].l, l, m, L, min(R, m), k);
+	int used = buf[buf[v].l].sm - buf[buf[v1].l].sm;
+	if (ans == -1) ans = trav(buf[v].r, buf[v1].r, m, r, max(L, m), R, k - used);
+	return ans;
 }

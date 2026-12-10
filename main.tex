@@ -4,14 +4,12 @@
 \begin{document}
 \pagestyle{fancy}
 \fancyfoot{}
-\fancyhead[L]{Saratov State University: The Vices (Kirnosov, Rodin, Potapkina)}
+\fancyhead[L]{Saratov State University: The Vices (Kirnosov, Potapkina, Rodin) }
 \fancyhead[R]{\thepage}
 
 \section{Data structures}
 \subsection{Treap}
 \inputminted[breaklines]{cpp}{Data structures/treap.cpp}
-\subsection{Treap with segment updates}
-\inputminted[breaklines]{cpp}{Data structures/treap (segment updates).cpp}
 \subsection{Segment tree}
 \inputminted[breaklines]{cpp}{Data structures/segment tree.cpp}
 \subsection{Persistent segment tree}
@@ -64,11 +62,12 @@
 \inputminted[breaklines]{cpp}{Graph algorithms/path cover + edge cover (kuhn).cpp}
 \subsection{2"=SAT}
 \inputminted[breaklines]{cpp}{Graph algorithms/2-sat.cpp}
-\subsection{Flows}
+\subsection{Flows (Dinic)}
 \inputminted[breaklines]{cpp}{Graph algorithms/flows.cpp}
 \subsection{DCP}
 \inputminted[breaklines]{cpp}{Graph algorithms/dcp.cpp}
-
+\subsection{Centroid decomposition}
+\inputminted[breaklines]{cpp}{Graph algorithms/centroid.cpp}
 
 \section{DP}
 \subsection{Li Chao}
@@ -79,6 +78,10 @@
 \inputminted[breaklines]{cpp}{DP/log-trick.cpp}
 \subsection{Bitsets}
 \inputminted[breaklines]{cpp}{DP/bitset optimization.cpp}
+\subsection{Divide and Conquer optimization}
+\inputminted[breaklines]{cpp}{DP/dnc.cpp}
+\subsection{Knuth optimization}
+\inputminted[breaklines]{cpp}{DP/knuth.cpp}
 \subsection{SOS DP}
 \inputminted[breaklines]{cpp}{DP/sos-dp.cpp}
 \subsection{XOR"=convolution}
@@ -118,6 +121,10 @@
 \inputminted[breaklines]{cpp}{Number theory/fft.cpp}
 \subsection{NTT}
 \inputminted[breaklines]{cpp}{Number theory/ntt.cpp}
+\subsection{Primitive root}
+\inputminted[breaklines]{cpp}{Number theory/primitive root.cpp}
+\subsection{Discrete root}
+\inputminted[breaklines]{cpp}{Number theory/discrete root.cpp}
 
 \section{Maths}
 \subsection{Gauss}
@@ -127,7 +134,7 @@
 \subsection{Burnside Lemma}
 \input{Maths/burnside.tex}
 \subsection{The ultimate geometry template}
-\inputminted[breaklines]{python}{Maths/geometry.py}
+\inputminted[breaklines]{python}{Maths/geometry1.py}
 Повернуть систему координат на угол $\alpha$:\\
 $(x, y) \rightarrow (x \cdot cos(\alpha) + y \cdot sin(\alpha), y \cdot cos(\alpha) - x \cdot sin(\alpha))$
 
